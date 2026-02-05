@@ -1,0 +1,14 @@
+{% extends 'base.html'%}
+
+{% block 'content' %}
+<h1>Création</h1>
+<form method="POST">
+    {%csrf_token%}
+        <label for="titre">Titre</label><br/>
+        <input name="titre" id="titre" type="text"><br/>
+        <label for="quantite">Quantité</label><br/>
+        <input type="number" id="quantite" name="quantite"><br/>
+        <input type="submit" value="Créer">
+    </form>
+
+{% endblock %}

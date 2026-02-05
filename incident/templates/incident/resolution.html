@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+<form action="" method="POST">
+    {% csrf_token %}
+    <div>
+        <label for="conseil">Conseil</label>
+        <input type="text" id="conseil" name="conseil" >
+    </div>
+    <div>
+        <label for="solution">Solution</label>
+        <textarea id="solution" name="solution"></textarea>
+    </div>
+    <div>
+        <input type="submit">
+    </div>
+</form>
+
+{% endblock %}

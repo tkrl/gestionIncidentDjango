@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+<div class="nav">
+    <button><a href="/create">Créer</a></button>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>titre</th>
+            <th>description</th>
+            <th>priorite</th>
+            <th>categorie</th>
+            <th>created_at</th>
+            <th>statut</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for incident in incidents%}
+        {% if incident.statut != 'Termine' %}
+        <tr>
+            <td>{{ incident.titre }}</td>
+            <td>{{ incident.description }}</td>
+            <td>{{ incident.priorite }}</td>
+            <td>{{ incident.categorie }}</td>
+            <td>{{ incident.created_at }}</td>
+            <td>{{ incident.statut }}</td>
+            <td><a href="/edit/{{ incident.id }}">Éditer</a>
+            <a href="/supprimer/{{ incident.id }}">Supprimer</a>
+            {% if incident.statut.name == 'En attente' %}
+                <a href="/show/{{ incident.id }}">Intervenir</a>
+            {% elif incident.statut.name == 'En cours' %}
+                <a href="/resolution/{{ incident.id }}">Resolution</a>
+            {% elif incident.statut.name == 'Resolu' %}
+                <a href="/cloture/{{ incident.id }}">Cloturer</a>
+            {% endif %}
+        </td>
+
+        </tr>
+        {% endif %}
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

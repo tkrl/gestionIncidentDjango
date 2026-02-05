@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+    <ul>
+        <li>{{ article.titre }}</li>
+        <li>{{ article.auteur.username }}</li>
+        <li>{{ article.quantite }}</li>
+    </ul>
+    <a href="/">Back</a>
+
+{% endblock %}

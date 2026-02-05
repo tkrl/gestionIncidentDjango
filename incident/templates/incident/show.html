@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+
+<table>
+    <thead>
+        <tr>
+            <th>titre</th>
+            <th>description</th>
+            <th>priorite</th>
+            <th>categorie</th>
+            <th>created_at</th>
+            <th>statut</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ incident.titre }}</td>
+            <td>{{ incident.description }}</td>
+            <td>{{ incident.priorite }}</td>
+            <td>{{ incident.categorie }}</td>
+            <td>{{ incident.created_at }}</td>
+            <td>{{ incident.statut }}</td> 
+            <td><form action="/encour/{{incident.id}}" method="POST">{% csrf_token %}<input type="submit" value="Prendre intervention"></form></td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}

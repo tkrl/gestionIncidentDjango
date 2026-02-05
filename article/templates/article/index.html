@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+
+
+
+
+{% block 'content' %}
+<a href="/create">Création</a>
+
+{% for article in articles %}
+    <ul>
+        <li>{{ article.titre }} <a href="/edit/{{ article.id }}">Éditer</a></li>
+        <form action="/delete/{{ article.id }}"><input type="submit" value="Supprimer"></form>
+        <li><a href="/detail/{{ article.id }}">Détail</a></li>
+    </ul>
+
+{%endfor%}
+
+{% endblock %}

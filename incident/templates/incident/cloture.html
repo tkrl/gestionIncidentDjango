@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+<div class="nav">
+    <button><a href="/create">Créer</a></button>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>conseil</th>
+            <th>solution</th>
+            <th>Terminé le</th>
+            <th>Acttion</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ incident.conseil }}</td>
+            <td>{{ incident.solution }}</td>
+            <td>{{ incident.ended_at }}</td>
+            <td>
+                <form style="display: inline;" action="/clotureAccepte/{{ incident.id }}" method="post">
+                    {% csrf_token %}
+                    <input type="submit" value="Accepter">
+                </form>
+                <form style="display: inline;" action="/clotureRejete/{{ incident.id }}" method="post">
+                    {% csrf_token %}
+                    <input  type="submit" value="Rejeter">
+                </form>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}
